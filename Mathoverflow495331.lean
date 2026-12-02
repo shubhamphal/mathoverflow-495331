@@ -306,7 +306,7 @@ lemma projective_submodule_free_of_hereditary {R : Type u} [Ring R]
   classical
   let ltRel : ι → ι → Prop := WellOrderingRel
   have hwo : IsWellOrder ι ltRel := (inferInstance : IsWellOrder ι WellOrderingRel)
-  have hwf : IsWellFounded ι ltRel := (inferInstance : IsWellFounded ι WellOrderingRel)
+  have hwf : IsWellFounded ι ltRel := by letI := hwo; exact inferInstance
   let fle : ι → Submodule R (ι →₀ R) := fun i =>
     { carrier := { x | ∀ j, x j ≠ 0 → ¬ ltRel i j }
       add_mem' := fun {a b} ha hb j hj => by

@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Von Neumann Regular Rings with Arbitrary Left and Right Global Dimensions in ZFC (MathOverflow 495331)"
+  description: >-
+    Unconditional ZFC Lean 4 affirmative resolution and sharp minimum-cardinality
+    strengthening of MathOverflow question 495331 (Guillerme C. Cruz, May 28,
+    2025), with companion AMS LaTeX paper in paper/mathoverflow_495331.tex. For
+    every universe level u and every pair n, m in ENat with 1 <= n <= m,
+    constructs a unital von Neumann regular ring R : Type u with right global
+    dimension r.gldim(R) = n and left global dimension l.gldim(R) = m (without
+    any continuum-hypothesis assumption), and for every d >= 0 constructs a
+    unital von Neumann regular ring A_d : Type u of sharp minimum ZFC cardinality
+    |A_d| = aleph_d with every right ideal countably generated, r.gldim(A_d) = 1,
+    and l.gldim(A_d) = d + 1.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.RA", "math.KT", "math.LO"]
+  msc2020: ["16E50", "16E10", "16E30", "16E60", "03E05"]
+
+sources:
+  - title: "Von Neumann Regular Rings with Arbitrary Left and Right Global Dimensions in ZFC"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_495331.tex"
+    relationship: "other"
+    note: "Original unconditional ZFC construction and complete characterization of the joint (r.gldim, l.gldim) spectrum of von Neumann regular rings via (d + 1)-fold tensor products A_d = T_0 tensor ... tensor T_d of countable-by-aleph_j Vandermonde evaluation algebras over Frac(F_2[t_x : x in Omega_d]), Brown-McCoy stratum lifting, Kaplansky countable right-ideal projectivity, inductive augmentation-Morita upper bounds, characteristic-2 projective Koszul resolutions with Kuratowski's (d + 1)-dimensional ZFC free-set theorem, sharp cardinality |A_d| = aleph_d, F_2-unitized restricted product A_inf for (1, infinity), and product-opposite assembly, together with Lean 4 formalization and AMS LaTeX paper (paper/mathoverflow_495331.tex, paper/mathoverflow_495331.pdf)."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Is there a von Neumann regular ring with arbitrary left and right global dimensions?"
+    contributors:
+      - name: "Guillerme C. Cruz"
+        role: "problem-proposer"
+    id: "https://mathoverflow.net/questions/495331"
+    type: "web post"
+    location: "https://mathoverflow.net/questions/495331"
+    relationship: "background"
+    note: "MathOverflow question 495331 (asked May 28, 2025 by Guillerme C. Cruz) asking whether for arbitrary 1 <= n <= m <= infinity there exists a von Neumann regular ring R with r.gldim(R) = n and l.gldim(R) = m."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+  - title: "On the dimension of modules and algebras, X: A right hereditary ring which is not left hereditary"
+    authors:
+      - "Irving Kaplansky"
+    type: "paper"
+    location: "Nagoya Math. J. 13 (1958), 85-88"
+    relationship: "background"
+    note: "Classical construction of a right hereditary, non-left-hereditary von Neumann regular ring solving the (n, m) = (1, 2) case."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Upper bounds on homological dimensions"
+    authors:
+      - "Barbara L. Osofsky"
+    type: "paper"
+    location: "Nagoya Math. J. 32 (1968), 315-322"
+    relationship: "background"
+    note: "Cardinal-arithmetic upper bounds on global and projective dimensions of rings and modules."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Sur une caracterisation des alephs"
+    authors:
+      - "Kazimierz Kuratowski"
+    type: "paper"
+    location: "Fund. Math. 38 (1951), 14-17"
+    relationship: "background"
+    note: "Kuratowski's (d + 1)-dimensional ZFC free-set theorem for finite-set assignments on products of sets of cardinalities aleph_0, ..., aleph_d."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Von Neumann Regular Rings"
+    authors:
+      - "Kenneth R. Goodearl"
+    type: "book"
+    location: "2nd ed., Robert E. Krieger Publishing Co., Malabar, FL, 1991 (1st ed., Pitman, London, 1979)"
+    relationship: "background"
+    note: "Standard monograph on structure theory, ideals, and homological properties of von Neumann regular rings."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete, self-contained, universe-polymorphic ZFC affirmative resolution of
+    MathOverflow question 495331 across all 1 <= n <= m <= infinity in ENat and
+    all universe levels Type u, together with the sharp minimum ZFC cardinality
+    companion |A_d| = aleph_d with countable generation of all right ideals,
+    r.gldim(A_d) = 1, and l.gldim(A_d) = d + 1 for every integer d >= 0,
+    formalizing Kaplansky's hereditary and countable regular ideal theorems,
+    Kuratowski's (d + 1)-dimensional free-set theorem, Vandermonde pairing
+    nondegeneracy, stratum regularity and Brown-McCoy lifting, the inductive
+    augmentation-Morita upper bound, the characteristic-2 projective Koszul
+    resolution and non-splitting lower bound, the infinite-dimension unitization
+    A_inf, and product-opposite Ext global dimension formulas from first
+    principles.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 90 minutes end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 495331; formalized directly over sixteen fine-grained Mathlib imports without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents discovered the unconditional ZFC Vandermonde tensor-algebra and Koszul-Kuratowski proof, wrote Mathoverflow495331.lean, and prepared paper/mathoverflow_495331.tex."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and comparator across both universe-polymorphic exported main theorems (zero sorry, zero decide tactic or native_decide, zero maxHeartbeats overrides, depending solely on propext, Classical.choice, and Quot.sound), verbatim fidelity audit against MathOverflow question 495331, and programmatic declaration-level alignment check against paper/mathoverflow_495331.tex."
+
+alignment:
+  namespace: "Mathoverflow495331"
+  statements:
+    - source: "Theorem 1.1 (paper/mathoverflow_495331.tex); unconditional ZFC affirmative resolution of MathOverflow 495331"
+      lean: "Mathoverflow495331.mathoverflow_495331"
+      module: "Mathoverflow495331"
+      status: "proved"
+      note: "Proves in every universe Type u that for all n, m : ENat with 1 <= n and n <= m there exists a unital von Neumann regular ring R : Type u with rightGlobalDim R = n and leftGlobalDim R = m."
+    - source: "Theorem 1.2 (paper/mathoverflow_495331.tex); sharp ZFC minimum cardinality companion"
+      lean: "Mathoverflow495331.mathoverflow_495331_sharp_card"
+      module: "Mathoverflow495331"
+      status: "proved"
+      note: "Proves in every universe Type u that for every d : Nat there exists a unital von Neumann regular ring R : Type u of sharp ZFC cardinality Cardinal.mk R = aleph_d with every right ideal countably generated, rightGlobalDim R = 1, and leftGlobalDim R = d + 1."
+
+acknowledgements: "Built with Lean 4 and Mathlib by the mathlib community. Problem statement sourced from MathOverflow question 495331 (Guillerme C. Cruz)."

@@ -305,8 +305,8 @@ lemma projective_submodule_free_of_hereditary {R : Type u} [Ring R]
     Module.Projective R N := by
   classical
   let ltRel : ι → ι → Prop := WellOrderingRel
-  have hwf : IsWellFounded ι ltRel := inferInstance
-  have hwo : IsWellOrder ι ltRel := inferInstance
+  have hwo : IsWellOrder ι ltRel := (inferInstance : IsWellOrder ι WellOrderingRel)
+  have hwf : IsWellFounded ι ltRel := hwo.toIsWellFounded
   let fle : ι → Submodule R (ι →₀ R) := fun i =>
     { carrier := { x | ∀ j, x j ≠ 0 → ¬ ltRel i j }
       add_mem' := fun {a b} ha hb j hj => by
@@ -6138,7 +6138,7 @@ lemma mk_Ad (d : ℕ) : #(Ad.{u} d) = Cardinal.aleph.{u} (d : Ordinal) := by
     let up : MvPolynomial (AlephSet.{u} d) (ZMod 2) →
         ((AlephSet.{u} d →₀ ℕ) →₀ ULift.{u} (ZMod 2)) :=
       fun p => { support := p.support
-                 toFun := fun m => ULift.up (MvPolynomial.coeff m p)
+                 toFun := fun m => ULift.up (p.coeff m)
                  mem_support_toFun := fun m => by
                    rw [MvPolynomial.mem_support_iff, ne_eq]
                    exact ⟨fun h hz => h (congr_arg ULift.down hz),
